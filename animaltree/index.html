@@ -88,7 +88,7 @@ svg.call(zoom.transform, d3.zoomIdentity
 
 function colorFor(d) {
   if (d.depth === 0) return "#f59e0b";
-  if (d.depth === 1) return d.data.name === "Bilateria" ? "#a78bfa" : "#38bdf8";
+  if (d.depth === 1) return d.data.name === "Sponge" ? "#38bdf8" : "#a78bfa";
   if (d.depth === 2) return "#34d399";
   if (d.depth === 3) return "#fbbf24";
   return "#f472b6";
@@ -101,11 +101,17 @@ function radiusFor(d) {
   return 4;
 }
 
+function xPosition(d) {
+  return d.data.x === undefined ? d.y : d.data.x * dy;
+}
+
 function linkPath(d) {
-  return `M${d.source.y},${d.source.x}
-          C${(d.source.y + d.target.y) / 2},${d.source.x}
-           ${(d.source.y + d.target.y) / 2},${d.target.x}
-           ${d.target.y},${d.target.x}`;
+  const sourceX = xPosition(d.source);
+  const targetX = xPosition(d.target);
+  return `M${sourceX},${d.source.x}
+          C${(sourceX + targetX) / 2},${d.source.x}
+           ${(sourceX + targetX) / 2},${d.target.x}
+           ${targetX},${d.target.x}`;
 }
 
 const link = g.append("g")
@@ -120,7 +126,7 @@ const node = g.append("g")
   .data(root.descendants())
   .join("g")
   .attr("class", (d) => "node" + (d.data.leaf ? " leaf" : ""))
-  .attr("transform", (d) => `translate(${d.y},${d.x})`);
+  .attr("transform", (d) => `translate(${xPosition(d)},${d.x})`);
 
 node.append("circle")
   .attr("r", (d) => radiusFor(d))
@@ -167,7 +173,7 @@ function update() {
 
   node.data(nodes);
   node.transition().duration(400)
-    .attr("transform", (d) => `translate(${d.y},${d.x})`);
+    .attr("transform", (d) => `translate(${xPosition(d)},${d.x})`);
   node.select("text").attr("x", (d) => d.children ? -12 : 12)
     .attr("text-anchor", (d) => d.children ? "end" : "start");
 
