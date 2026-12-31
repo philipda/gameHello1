@@ -59,212 +59,15 @@
 
 <div id="hint">Scroll to zoom · Drag to pan · Click a node for details</div>
 
+<script src="data.js"></script>
 <script>
-// ---- Phylogenetic data: common English names ----
-const data = {
-  name: "Animalia",
-  latin: "Animal kingdom",
-  group: "Kingdom",
-  desc: "The animal kingdom — all multicellular, eukaryotic organisms that consume organic material.",
-  children: [
-    { name: "Vertebrates", latin: "Vertebrata", group: "Subphylum", desc: "Animals with a backbone or spinal column.", children: [
-      { name: "Mammals", latin: "Mammalia", group: "Class", desc: "Warm-blooded vertebrates with fur or hair and milk-producing mammary glands.", children: [
-        { name: "Primates", latin: "Primates", group: "Order", children: [
-          { name: "Human", latin: "Homo sapiens", group: "Mammal · Primate", desc: "Highly intelligent great ape and the only fully modern human species.", leaf: true },
-          { name: "Chimpanzee", latin: "Pan troglodytes", group: "Mammal · Primate", desc: "Our closest living relative, known for tool use and complex social lives.", leaf: true },
-          { name: "Gorilla", latin: "Gorilla gorilla", group: "Mammal · Primate", desc: "The largest living primate, a gentle herbivorous great ape.", leaf: true },
-          { name: "Monkey", latin: "Simiiformes", group: "Mammal · Primate", desc: "A diverse group of tailed and tailless primates.", leaf: true }
-        ]},
-        { name: "Carnivores", latin: "Carnivora", group: "Order", children: [
-          { name: "Dog", latin: "Canis lupus familiaris", group: "Mammal · Carnivore", desc: "Domesticated descendant of the wolf, man's best friend.", leaf: true },
-          { name: "Cat", latin: "Felis catus", group: "Mammal · Carnivore", desc: "Domesticated small carnivorous mammal.", leaf: true },
-          { name: "Lion", latin: "Panthera leo", group: "Mammal · Carnivore", desc: "The only truly social big cat, living in prides.", leaf: true },
-          { name: "Tiger", latin: "Panthera tigris", group: "Mammal · Carnivore", desc: "The largest big cat, with distinctive striped coats.", leaf: true },
-          { name: "Bear", latin: "Ursidae", group: "Mammal · Carnivore", desc: "Large omnivorous mammals including grizzly and polar bears.", leaf: true },
-          { name: "Wolf", latin: "Canis lupus", group: "Mammal · Carnivore", desc: "Wild canine and ancestor of the domestic dog.", leaf: true }
-        ]},
-        { name: "Rodents", latin: "Rodentia", group: "Order", children: [
-          { name: "Mouse", latin: "Mus musculus", group: "Mammal · Rodent", desc: "Small rodent widely used in scientific research.", leaf: true },
-          { name: "Rat", latin: "Rattus", group: "Mammal · Rodent", desc: "Medium-sized rodent, highly adaptable.", leaf: true },
-          { name: "Squirrel", latin: "Sciuridae", group: "Mammal · Rodent", desc: "Tree-dwelling rodent known for bushy tails.", leaf: true },
-          { name: "Beaver", latin: "Castor", group: "Mammal · Rodent", desc: "Large semi-aquatic rodent that builds dams.", leaf: true }
-        ]},
-        { name: "Rabbits & Hares", latin: "Lagomorpha", group: "Order", children: [
-          { name: "Rabbit", latin: "Oryctolagus cuniculus", group: "Mammal · Lagomorph", desc: "Small herbivorous mammal with long ears.", leaf: true },
-          { name: "Hare", latin: "Lepus", group: "Mammal · Lagomorph", desc: "Fast-running relative of the rabbit.", leaf: true }
-        ]},
-        { name: "Whales & Dolphins", latin: "Cetacea", group: "Order", children: [
-          { name: "Whale", latin: "Cetacea", group: "Mammal · Cetacean", desc: "The largest animals ever to have lived on Earth.", leaf: true },
-          { name: "Dolphin", latin: "Delphinidae", group: "Mammal · Cetacean", desc: "Highly intelligent, playful marine mammals.", leaf: true }
-        ]},
-        { name: "Elephants", latin: "Proboscidea", group: "Order", children: [
-          { name: "Elephant", latin: "Elephantidae", group: "Mammal · Proboscidean", desc: "The largest land animal, with a trunk and tusks.", leaf: true }
-        ]},
-        { name: "Hoofed Mammals", latin: "Ungulates", group: "Clade", children: [
-          { name: "Horse", latin: "Equus ferus caballus", group: "Mammal · Odd-toed", desc: "Domesticated odd-toed ungulate.", leaf: true },
-          { name: "Zebra", latin: "Equus quagga", group: "Mammal · Odd-toed", desc: "African equine with distinctive stripes.", leaf: true },
-          { name: "Rhinoceros", latin: "Rhinocerotidae", group: "Mammal · Odd-toed", desc: "Large gray herbivore with one or two horns.", leaf: true },
-          { name: "Cow", latin: "Bos taurus", group: "Mammal · Even-toed", desc: "Domesticated even-toed ungulate raised for milk and meat.", leaf: true },
-          { name: "Pig", latin: "Sus scrofa domesticus", group: "Mammal · Even-toed", desc: "Highly intelligent domesticated omnivore.", leaf: true },
-          { name: "Deer", latin: "Cervidae", group: "Mammal · Even-toed", desc: "Antlered herbivorous mammals.", leaf: true },
-          { name: "Giraffe", latin: "Giraffa camelopardalis", group: "Mammal · Even-toed", desc: "The tallest land animal with a very long neck.", leaf: true },
-          { name: "Hippo", latin: "Hippopotamus amphibius", group: "Mammal · Even-toed", desc: "Semi-aquatic herbivore, native to sub-Saharan Africa.", leaf: true },
-          { name: "Camel", latin: "Camelus", group: "Mammal · Even-toed", desc: "Desert-adapted mammal known for its humps.", leaf: true }
-        ]},
-        { name: "Marsupials", latin: "Marsupialia", group: "Infraclass", children: [
-          { name: "Kangaroo", latin: "Macropodidae", group: "Mammal · Marsupial", desc: "Large hopping marsupial native to Australia.", leaf: true },
-          { name: "Koala", latin: "Phascolarctos cinereus", group: "Mammal · Marsupial", desc: "Tree-dwelling marsupial that eats eucalyptus leaves.", leaf: true },
-          { name: "Opossum", latin: "Didelphis virginiana", group: "Mammal · Marsupial", desc: "The only marsupial found in North America.", leaf: true }
-        ]},
-        { name: "Monotremes", latin: "Monotremata", group: "Order", children: [
-          { name: "Platypus", latin: "Ornithorhynchus anatinus", group: "Mammal · Monotreme", desc: "Egg-laying mammal with a duck-like bill.", leaf: true },
-          { name: "Echidna", latin: "Tachyglossidae", group: "Mammal · Monotreme", desc: "Spiny egg-laying mammal.", leaf: true }
-        ]}
-      ]},
-      { name: "Birds", latin: "Aves", group: "Class", desc: "Warm-blooded vertebrates with feathers and wings.", children: [
-        { name: "Perching Birds", latin: "Passeriformes", group: "Order", children: [
-          { name: "Sparrow", latin: "Passer domesticus", group: "Bird · Passerine", desc: "Small, common bird found worldwide.", leaf: true },
-          { name: "Robin", latin: "Erithacus rubecula", group: "Bird · Passerine", desc: "Familiar bird with a red breast.", leaf: true },
-          { name: "Crow", latin: "Corvus", group: "Bird · Passerine", desc: "Highly intelligent black bird.", leaf: true },
-          { name: "Blue Jay", latin: "Cyanocitta cristata", group: "Bird · Passerine", desc: "Colorful, noisy North American bird.", leaf: true }
-        ]},
-        { name: "Birds of Prey", latin: "Accipitriformes & Strigiformes", group: "Clade", children: [
-          { name: "Eagle", latin: "Accipitridae", group: "Bird · Raptor", desc: "Large powerful bird of prey.", leaf: true },
-          { name: "Hawk", latin: "Accipitridae", group: "Bird · Raptor", desc: "Medium-sized bird of prey.", leaf: true },
-          { name: "Owl", latin: "Strigiformes", group: "Bird · Raptor", desc: "Nocturnal bird of prey with forward-facing eyes.", leaf: true }
-        ]},
-        { name: "Water Birds", latin: "Aquatic birds", group: "Clade", children: [
-          { name: "Duck", latin: "Anatidae", group: "Bird · Waterfowl", desc: "Waterfowl with webbed feet.", leaf: true },
-          { name: "Swan", latin: "Cygnus", group: "Bird · Waterfowl", desc: "Large elegant waterbird.", leaf: true },
-          { name: "Penguin", latin: "Spheniscidae", group: "Bird · Seabird", desc: "Flightless seabird adapted for swimming.", leaf: true },
-          { name: "Flamingo", latin: "Phoenicopterus", group: "Bird · Wading bird", desc: "Pink wading bird known for its long legs.", leaf: true }
-        ]},
-        { name: "Flightless Birds", latin: "Paleognathae", group: "Clade", children: [
-          { name: "Ostrich", latin: "Struthio camelus", group: "Bird · Ratite", desc: "The world's largest and fastest bird.", leaf: true },
-          { name: "Emu", latin: "Dromaius novaehollandiae", group: "Bird · Ratite", desc: "Large flightless bird native to Australia.", leaf: true },
-          { name: "Kiwi", latin: "Apteryx", group: "Bird · Ratite", desc: "Small flightless bird native to New Zealand.", leaf: true }
-        ]},
-        { name: "Parrots", latin: "Psittaciformes", group: "Order", children: [
-          { name: "Parrot", latin: "Psittaciformes", group: "Bird · Parrot", desc: "Colorful bird known for mimicking speech.", leaf: true },
-          { name: "Macaw", latin: "Ara", group: "Bird · Parrot", desc: "Large, vividly colored parrot.", leaf: true },
-          { name: "Cockatoo", latin: "Cacatuidae", group: "Bird · Parrot", desc: "Parrot with a movable crest.", leaf: true }
-        ]},
-        { name: "Game Birds", latin: "Galliformes", group: "Order", children: [
-          { name: "Chicken", latin: "Gallus gallus domesticus", group: "Bird · Gamefowl", desc: "Domesticated fowl raised for eggs and meat.", leaf: true },
-          { name: "Turkey", latin: "Meleagris gallopavo", group: "Bird · Gamefowl", desc: "Large domesticated bird native to North America.", leaf: true }
-        ]}
-      ]},
-      { name: "Reptiles", latin: "Reptilia", group: "Class", desc: "Cold-blooded vertebrates with scales or scutes.", children: [
-        { name: "Snakes", latin: "Serpentes", group: "Suborder", children: [
-          { name: "Python", latin: "Pythonidae", group: "Reptile · Snake", desc: "Non-venomous constricting snake.", leaf: true },
-          { name: "Cobra", latin: "Naja", group: "Reptile · Snake", desc: "Venomous snake known for its hood.", leaf: true },
-          { name: "Rattlesnake", latin: "Crotalus", group: "Reptile · Snake", desc: "Venomous pit viper with a rattle.", leaf: true }
-        ]},
-        { name: "Lizards", latin: "Sauria", group: "Clade", children: [
-          { name: "Lizard", latin: "Sauria", group: "Reptile · Lizard", desc: "Small to medium scaled reptile.", leaf: true },
-          { name: "Chameleon", latin: "Chamaeleonidae", group: "Reptile · Lizard", desc: "Lizard known for color-changing and gripping tails.", leaf: true },
-          { name: "Iguana", latin: "Iguana", group: "Reptile · Lizard", desc: "Herbivorous tropical lizard.", leaf: true },
-          { name: "Komodo Dragon", latin: "Varanus komodoensis", group: "Reptile · Lizard", desc: "The largest living lizard species.", leaf: true }
-        ]},
-        { name: "Turtles", latin: "Testudines", group: "Order", children: [
-          { name: "Turtle", latin: "Testudines", group: "Reptile · Turtle", desc: "Reptile with a protective bony shell.", leaf: true },
-          { name: "Tortoise", latin: "Testudinidae", group: "Reptile · Turtle", desc: "Land-dwelling turtle with dome-shaped shell.", leaf: true }
-        ]},
-        { name: "Crocodilians", latin: "Crocodylia", group: "Order", children: [
-          { name: "Crocodile", latin: "Crocodylus", group: "Reptile · Crocodilian", desc: "Large semiaquatic predatory reptile.", leaf: true },
-          { name: "Alligator", latin: "Alligator", group: "Reptile · Crocodilian", desc: "Broad-snouted semiaquatic reptile.", leaf: true }
-        ]}
-      ]},
-      { name: "Amphibians", latin: "Amphibia", group: "Class", desc: "Cold-blooded vertebrates that typically live on land and in water.", children: [
-        { name: "Frogs & Toads", latin: "Anura", group: "Order", children: [
-          { name: "Frog", latin: "Anura", group: "Amphibian · Anuran", desc: "Tailless amphibian known for jumping.", leaf: true },
-          { name: "Toad", latin: "Bufonidae", group: "Amphibian · Anuran", desc: "Dry-skinned amphibian, a type of frog.", leaf: true }
-        ]},
-        { name: "Salamanders", latin: "Caudata", group: "Order", children: [
-          { name: "Salamander", latin: "Caudata", group: "Amphibian · Urodelan", desc: "Lizard-like amphibian with a long tail.", leaf: true },
-          { name: "Newt", latin: "Salamandridae", group: "Amphibian · Urodelan", desc: "Small aquatic salamander.", leaf: true }
-        ]}
-      ]},
-      { name: "Fish", latin: "Pisces", group: "Paraphyletic group", desc: "Aquatic vertebrates that breathe through gills.", children: [
-        { name: "Bony Fish", latin: "Osteichthyes", group: "Class", children: [
-          { name: "Goldfish", latin: "Carassius auratus", group: "Fish · Bony fish", desc: "Domesticated freshwater fish.", leaf: true },
-          { name: "Tuna", latin: "Thunnus", group: "Fish · Bony fish", desc: "Fast-swimming open-ocean fish.", leaf: true },
-          { name: "Salmon", latin: "Salmo salar", group: "Fish · Bony fish", desc: "Anadromous fish that migrates to spawn.", leaf: true },
-          { name: "Cod", latin: "Gadus morhua", group: "Fish · Bony fish", desc: "Important commercial food fish.", leaf: true }
-        ]},
-        { name: "Cartilaginous Fish", latin: "Chondrichthyes", group: "Class", children: [
-          { name: "Shark", latin: "Selachii", group: "Fish · Cartilaginous", desc: "Cartilaginous fish with a streamlined body.", leaf: true },
-          { name: "Ray", latin: "Batoidea", group: "Fish · Cartilaginous", desc: "Flattened cartilaginous fish.", leaf: true }
-        ]},
-        { name: "Jawless Fish", latin: "Agnatha", group: "Superclass", children: [
-          { name: "Lamprey", latin: "Petromyzontiformes", group: "Fish · Jawless", desc: "Eel-like jawless fish.", leaf: true }
-        ]}
-      ]}
-    ]},
-    { name: "Invertebrates", latin: "Invertebrata", group: "Paraphyletic group", desc: "Animals without a backbone — the majority of animal species.", children: [
-      { name: "Insects", latin: "Insecta", group: "Class", desc: "The most diverse group of animals, with six legs and three body parts.", children: [
-        { name: "Beetles", latin: "Coleoptera", group: "Order", children: [
-          { name: "Beetle", latin: "Coleoptera", group: "Insect · Beetle", desc: "Insect with hardened forewings.", leaf: true },
-          { name: "Ladybug", latin: "Coccinellidae", group: "Insect · Beetle", desc: "Small, often brightly colored beetle.", leaf: true }
-        ]},
-        { name: "Butterflies & Moths", latin: "Lepidoptera", group: "Order", children: [
-          { name: "Butterfly", latin: "Lepidoptera", group: "Insect · Lepidopteran", desc: "Day-flying insect with colorful wings.", leaf: true },
-          { name: "Moth", latin: "Lepidoptera", group: "Insect · Lepidopteran", desc: "Usually night-flying relative of butterflies.", leaf: true }
-        ]},
-        { name: "Bees, Wasps & Ants", latin: "Hymenoptera", group: "Order", children: [
-          { name: "Bee", latin: "Anthophila", group: "Insect · Hymenopteran", desc: "Pollinating insect that makes honey.", leaf: true },
-          { name: "Wasp", latin: "Vespoidea", group: "Insect · Hymenopteran", desc: "Slender predatory or parasitic insect.", leaf: true },
-          { name: "Ant", latin: "Formicidae", group: "Insect · Hymenopteran", desc: "Social insect living in colonies.", leaf: true }
-        ]},
-        { name: "Flies", latin: "Diptera", group: "Order", children: [
-          { name: "Fly", latin: "Diptera", group: "Insect · Dipteran", desc: "Two-winged insect.", leaf: true },
-          { name: "Mosquito", latin: "Culicidae", group: "Insect · Dipteran", desc: "Blood-feeding insect that transmits diseases.", leaf: true }
-        ]},
-        { name: "Grasshoppers", latin: "Orthoptera", group: "Order", children: [
-          { name: "Grasshopper", latin: "Caelifera", group: "Insect · Orthopteran", desc: "Plant-eating insect known for jumping.", leaf: true },
-          { name: "Cricket", latin: "Gryllidae", group: "Insect · Orthopteran", desc: "Nocturnal insect known for its chirping.", leaf: true }
-        ]}
-      ]},
-      { name: "Arachnids", latin: "Arachnida", group: "Class", children: [
-        { name: "Spider", latin: "Araneae", group: "Arachnid", desc: "Eight-legged predatory arthropod.", leaf: true },
-        { name: "Scorpion", latin: "Scorpiones", group: "Arachnid", desc: "Nocturnal arachnid with a venomous tail.", leaf: true },
-        { name: "Tick", latin: "Ixodida", group: "Arachnid", desc: "Parasitic arachnid that feeds on blood.", leaf: true }
-      ]},
-      { name: "Crustaceans", latin: "Crustacea", group: "Subphylum", children: [
-        { name: "Crab", latin: "Brachyura", group: "Crustacean", desc: "Decapod with a broad carapace and pincers.", leaf: true },
-        { name: "Lobster", latin: "Homarus", group: "Crustacean", desc: "Large marine crustacean with claws.", leaf: true },
-        { name: "Shrimp", latin: "Caridea", group: "Crustacean", desc: "Small swimming crustacean.", leaf: true }
-      ]},
-      { name: "Mollusks", latin: "Mollusca", group: "Phylum", children: [
-        { name: "Snail", latin: "Gastropoda", group: "Mollusk", desc: "Soft-bodied mollusk with a coiled shell.", leaf: true },
-        { name: "Octopus", latin: "Octopoda", group: "Mollusk", desc: "Highly intelligent eight-armed cephalopod.", leaf: true },
-        { name: "Squid", latin: "Teuthida", group: "Mollusk", desc: "Fast-swimming cephalopod with tentacles.", leaf: true },
-        { name: "Clam", latin: "Bivalvia", group: "Mollusk", desc: "Filter-feeding mollusk with a hinged shell.", leaf: true }
-      ]},
-      { name: "Worms", latin: "Vermes", group: "Paraphyletic group", children: [
-        { name: "Earthworm", latin: "Lumbricus terrestris", group: "Worm", desc: "Soil-dwelling segmented worm.", leaf: true },
-        { name: "Leech", latin: "Hirudinida", group: "Worm", desc: "Blood-feeding segmented worm.", leaf: true }
-      ]},
-      { name: "Echinoderms", latin: "Echinodermata", group: "Phylum", children: [
-        { name: "Starfish", latin: "Asteroidea", group: "Echinoderm", desc: "Marine animal with radial symmetry and tube feet.", leaf: true },
-        { name: "Sea Urchin", latin: "Echinoidea", group: "Echinoderm", desc: "Spiny spherical marine animal.", leaf: true }
-      ]},
-      { name: "Jellyfish", latin: "Cnidaria", group: "Phylum", children: [
-        { name: "Jellyfish", latin: "Medusozoa", group: "Cnidarian", desc: "Free-swimming marine animal with stinging cells.", leaf: true },
-        { name: "Coral", latin: "Anthozoa", group: "Cnidarian", desc: "Colonial marine invertebrate that builds reefs.", leaf: true }
-      ]}
-    ]}
-  ]
-};
-
-// ---- Tree layout ----
 const width = window.innerWidth;
 const height = window.innerHeight;
 const dx = 28;
 const dy = 180;
 
 const treeLayout = d3.tree().nodeSize([dx, dy]);
-const root = d3.hierarchy(data);
+const root = d3.hierarchy({ name: "Animalia", children: data });
 treeLayout(root);
 
 const svg = d3.select("body").append("svg")
@@ -279,14 +82,13 @@ const zoom = d3.zoom().scaleExtent([0.3, 4]).on("zoom", (event) => {
 });
 svg.call(zoom);
 
-// Center the tree initially
 svg.call(zoom.transform, d3.zoomIdentity
   .translate(width / 2 - 200, 60)
   .scale(0.7));
 
 function colorFor(d) {
   if (d.depth === 0) return "#f59e0b";
-  if (d.depth === 1) return d.data.name === "Vertebrates" ? "#38bdf8" : "#a78bfa";
+  if (d.depth === 1) return d.data.name === "Bilateria" ? "#a78bfa" : "#38bdf8";
   if (d.depth === 2) return "#34d399";
   if (d.depth === 3) return "#fbbf24";
   return "#f472b6";
@@ -331,18 +133,16 @@ node.append("text")
   .attr("text-anchor", (d) => d.children ? "end" : "start")
   .text((d) => d.data.name);
 
-// ---- Info panel ----
 const infoPanel = document.getElementById("info");
 function showInfo(d) {
   document.getElementById("info-name").textContent = d.name;
   document.getElementById("info-latin").textContent = d.latin || "";
   document.getElementById("info-group").textContent = d.group || "";
-  document.getElementById("info-desc").textContent = d.desc || "Click a leaf node to see details about this animal.";
+  document.getElementById("info-desc").textContent = d.desc || "Select a leaf node to see details about this animal.";
   infoPanel.style.display = "block";
 }
 document.getElementById("info-close").onclick = () => infoPanel.style.display = "none";
 
-// ---- Toolbar ----
 document.getElementById("zoom-in").onclick = () => svg.transition().call(zoom.scaleBy, 1.3);
 document.getElementById("zoom-out").onclick = () => svg.transition().call(zoom.scaleBy, 0.7);
 document.getElementById("reset").onclick = () => svg.transition().call(zoom.transform, d3.zoomIdentity
@@ -355,7 +155,6 @@ document.getElementById("collapse").onclick = () => {
     root.each(d => d.children = d._children || null);
   } else {
     root.each(d => { if (d.children) { d._children = d.children; d.children = null; } });
-    // keep depth 0-2 expanded
     root.each(d => { if (d.depth <= 2 && d._children) { d.children = d._children; d._children = null; } });
   }
   update();
