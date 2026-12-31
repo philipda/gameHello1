@@ -219,7 +219,7 @@ function gradeForNode(d) {
   );
 }
 
-function addGradeRegion(points, definition, label) {
+function addGradeRegion(points, definition) {
   const minX = d3.min(points, point => point[0]);
   const maxX = d3.max(points, point => point[0]);
   const minY = d3.min(points, point => point[1]);
@@ -264,23 +264,7 @@ function addGradeRegion(points, definition, label) {
     .attr("x", minX + 8)
     .attr("y", Math.max(16, minY - 10))
     .attr("fill", definition.color)
-    .text(`${label || definition.label} (grade)`);
-}
-
-function gradeGroups(grade) {
-  const groups = new Map();
-  root.descendants().forEach(d => {
-    if (gradeForNode(d) !== grade) return;
-    let groupNode = d;
-    while (groupNode.parent && gradeForNode(groupNode.parent) === grade) {
-      groupNode = groupNode.parent;
-    }
-    if (!groups.has(groupNode.data.name)) {
-      groups.set(groupNode.data.name, { name: groupNode.data.name, nodes: [] });
-    }
-    groups.get(groupNode.data.name).nodes.push(d);
-  });
-  return [...groups.values()];
+    .text(`${definition.label} (grade)`);
 }
 
 function renderGrades() {
@@ -298,16 +282,10 @@ function renderGrades() {
       .attr("fill", color);
   });
   if (!selectedGrade) return;
-  gradeGroups(selectedGrade).forEach(group => {
-    const points = group.nodes.map(d => [xPosition(d), yPosition(d)]);
-    if (points.length) {
-      addGradeRegion(
-        points,
-        gradeDefinitions[selectedGrade],
-        `${gradeDefinitions[selectedGrade].label}: ${group.name}`
-      );
-    }
-  });
+  const points = root.descendants()
+    .filter(d => gradeForNode(d) === selectedGrade)
+    .map(d => [xPosition(d), yPosition(d)]);
+  if (points.length) addGradeRegion(points, gradeDefinitions[selectedGrade]);
 }
 
 function renderTree(animate = false) {
