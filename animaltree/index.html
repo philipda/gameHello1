@@ -14,13 +14,14 @@
     display: flex; flex-wrap: wrap; gap: 8px; align-items: center; max-width: calc(100vw - 24px);
     box-shadow: 0 4px 12px rgba(0,0,0,0.4);
   }
-  #toolbar button, #grade-panel button {
+  #toolbar button, #toolbar select {
     background: #334155; color: #e2e8f0; border: none; padding: 6px 12px;
     border-radius: 6px; cursor: pointer; font-size: 13px; transition: background 0.15s;
   }
-  #toolbar button:hover, #grade-panel button:hover { background: #475569; }
-  #toolbar button.active, #grade-panel button.active { background: #0369a1; }
+  #toolbar button:hover, #toolbar select:hover { background: #475569; }
+  #toolbar button.active { background: #0369a1; }
   #toolbar .title { font-weight: 600; font-size: 14px; margin-right: 6px; color: #7dd3fc; }
+  #toolbar label { color: #94a3b8; font-size: 13px; }
   #info {
     position: fixed; top: 12px; right: 12px; width: 300px; z-index: 10;
     background: rgba(30,41,59,0.95); padding: 16px; border-radius: 10px;
@@ -32,14 +33,6 @@
   #info p { font-size: 13px; line-height: 1.5; color: #cbd5e1; }
   #info .close { position: absolute; top: 10px; right: 12px; cursor: pointer; color: #94a3b8; font-size: 18px; }
   #info .close:hover { color: #fff; }
-  #grade-panel {
-    position: fixed; right: 12px; bottom: 64px; z-index: 10; display: none;
-    background: rgba(30,41,59,0.95); padding: 12px; border-radius: 10px;
-    box-shadow: 0 4px 12px rgba(0,0,0,0.4);
-  }
-  #grade-panel.visible { display: block; }
-  #grade-panel strong { color: #7dd3fc; font-size: 13px; }
-  #grade-panel .grade-buttons { display: flex; gap: 6px; margin-top: 8px; }
   #hint { position: fixed; bottom: 12px; left: 50%; transform: translateX(-50%); color: #64748b; font-size: 12px; z-index: 10; }
   .node circle { cursor: pointer; stroke: #0f172a; stroke-width: 1.5px; transition: r 0.15s; }
   .node circle:hover { stroke: #7dd3fc; stroke-width: 2.5px; }
@@ -63,7 +56,13 @@
   <button id="zoom-out">Zoom −</button>
   <button id="reset">Reset</button>
   <button id="collapse">Collapse/Expand</button>
-  <button id="grades-toggle" aria-pressed="false" title="Highlight grade nodes and draw region overlays">Grades</button>
+  <label for="grades-select">Grades</label>
+  <select id="grades-select" title="Highlight grade nodes and draw region overlays">
+    <option value="none" selected>None</option>
+    <option value="fish">Fish</option>
+    <option value="invertebrates">Invertebrates</option>
+    <option value="reptile">Reptile</option>
+  </select>
 </div>
 
 <div id="info">
@@ -74,16 +73,7 @@
   <p id="info-desc"></p>
 </div>
 
-<div id="grade-panel">
-  <strong>Grades (not clades) · highlight + region overlay</strong>
-  <div class="grade-buttons">
-    <button data-grade="all" class="active">All</button>
-    <button data-grade="fish">Fish</button>
-    <button data-grade="invertebrates">Invertebrates</button>
-  </div>
-</div>
-
-<div id="hint">Scroll to zoom · Drag to pan · Click a node for details · Grades toggles overlays</div>
+<div id="hint">Scroll to zoom · Drag to pan · Click a node for details · Grades dropdown highlights nodes and regions</div>
 
 <script src="data.js"></script>
 <script>
@@ -148,38 +138,53 @@ function xPosition(d) {
   return timeScale(time);
 }
 
+function yPosition(d) {
+  return d.data.y === undefined ? d.x : d.data.y * dx;
+}
+
 function linkPath(d) {
   const sourceX = xPosition(d.source);
   const targetX = xPosition(d.target);
-  return `M${sourceX},${d.source.x}
-          C${(sourceX + targetX) / 2},${d.source.x}
-           ${(sourceX + targetX) / 2},${d.target.x}
-           ${targetX},${d.target.x}`;
+  const sourceY = yPosition(d.source);
+  const targetY = yPosition(d.target);
+  return `M${sourceX},${sourceY}
+          C${(sourceX + targetX) / 2},${sourceY}
+           ${(sourceX + targetX) / 2},${targetY}
+           ${targetX},${targetY}`;
+}
+
+const lineageColors = {
+  Animalia: "#f59e0b",
+  Sponge: "#38bdf8",
+  Eumetazoa: "#a78bfa",
+  Bilateria: "#a78bfa",
+  Cnidaria: "#f472b6",
+  Deuterostomia: "#34d399",
+  Protostomia: "#a78bfa"
+};
+
+function lineageFor(d) {
+  for (let current = d; current; current = current.parent) {
+    if (lineageColors[current.data.name]) return current.data.name;
+  }
+  return "Animalia";
 }
 
 function colorFor(d) {
-  if (d.depth === 0) return "#f59e0b";
-  if (d.depth === 1) return d.data.name === "Sponge" ? "#38bdf8" : "#a78bfa";
-  if (d.depth === 2) return "#34d399";
-  if (d.depth === 3) return "#fbbf24";
-  return "#f472b6";
+  return lineageColors[lineageFor(d)];
 }
 
 function radiusFor(d) {
-  if (d.depth === 0) return 12;
-  if (d.depth === 1) return 9;
-  if (d.depth === 2) return 7;
-  if (d.depth === 3) return 5;
-  return 4;
+  return d.data.leaf ? 4 : 7;
 }
 
 const gradeDefinitions = {
   fish: { label: "Fish", color: "#38bdf8" },
-  invertebrates: { label: "Invertebrates", color: "#f472b6" }
+  invertebrates: { label: "Invertebrates", color: "#f472b6" },
+  reptile: { label: "Reptile", color: "#fb923c" }
 };
 const fishNames = new Set(["Lamprey", "Shark", "Ray", "Goldfish", "Salmon", "Cod", "Tuna"]);
-let gradesVisible = false;
-let activeGrade = "all";
+let activeGrade = "none";
 
 function hasAncestor(d, name) {
   for (let parent = d.parent; parent; parent = parent.parent) {
@@ -188,20 +193,30 @@ function hasAncestor(d, name) {
   return false;
 }
 
-function gradeForData(node, inVertebrata) {
+function gradeForData(node, inVertebrata, inSauropsida, inAves) {
   const vertebrate = inVertebrata || node.name === "Vertebrata";
+  const sauropsid = inSauropsida || node.name === "Sauropsida";
+  const avian = inAves || node.name === "Aves";
   if (node.leaf) {
     if (fishNames.has(node.name)) return "fish";
-    return vertebrate ? null : "invertebrates";
+    if (!vertebrate) return "invertebrates";
+    if (sauropsid && !avian) return "reptile";
+    return null;
   }
-  const grades = node.children.map(child => gradeForData(child, vertebrate));
+  const grades = node.children.map(child => gradeForData(child, vertebrate, sauropsid, avian));
   if (grades.every(grade => grade === "fish")) return "fish";
   if (grades.every(grade => grade === "invertebrates")) return "invertebrates";
+  if (grades.every(grade => grade === "reptile")) return "reptile";
   return null;
 }
 
 function gradeForNode(d) {
-  return gradeForData(d.data, hasAncestor(d, "Vertebrata"));
+  return gradeForData(
+    d.data,
+    hasAncestor(d, "Vertebrata"),
+    hasAncestor(d, "Sauropsida"),
+    hasAncestor(d, "Aves")
+  );
 }
 
 function addGradeRegion(points, definition) {
@@ -254,9 +269,10 @@ function addGradeRegion(points, definition) {
 
 function renderGrades() {
   gradeLayer.selectAll("*").remove();
+  const selectedGrade = activeGrade === "none" ? null : activeGrade;
   nodeLayer.selectAll("g.node").each(function(d) {
-    const grade = gradesVisible ? gradeForNode(d) : null;
-    const selected = grade && (activeGrade === "all" || activeGrade === grade);
+    const grade = gradeForNode(d);
+    const selected = selectedGrade && grade === selectedGrade;
     const color = selected ? gradeDefinitions[grade].color : null;
     d3.select(this).classed("grade-match", Boolean(selected));
     d3.select(this).select("circle")
@@ -265,14 +281,11 @@ function renderGrades() {
     d3.select(this).select("text")
       .attr("fill", color);
   });
-  if (!gradesVisible) return;
-  const keys = activeGrade === "all" ? Object.keys(gradeDefinitions) : [activeGrade];
-  keys.forEach(key => {
-    const points = root.descendants()
-      .filter(d => gradeForNode(d) === key)
-      .map(d => [xPosition(d), d.x]);
-    if (points.length) addGradeRegion(points, gradeDefinitions[key]);
-  });
+  if (!selectedGrade) return;
+  const points = root.descendants()
+    .filter(d => gradeForNode(d) === selectedGrade)
+    .map(d => [xPosition(d), yPosition(d)]);
+  if (points.length) addGradeRegion(points, gradeDefinitions[selectedGrade]);
 }
 
 function renderTree(animate = false) {
@@ -291,7 +304,7 @@ function renderTree(animate = false) {
   const nodeSelection = nodeLayer.selectAll("g.node").data(nodes, d => d.data.name);
   const enter = nodeSelection.enter().append("g")
     .attr("class", d => "node" + (d.data.leaf ? " leaf" : ""))
-    .attr("transform", d => `translate(${xPosition(d)},${d.x})`);
+    .attr("transform", d => `translate(${xPosition(d)},${yPosition(d)})`);
   enter.append("circle")
     .attr("r", d => radiusFor(d))
     .attr("fill", d => colorFor(d))
@@ -303,7 +316,7 @@ function renderTree(animate = false) {
   merged
     .attr("class", d => "node" + (d.data.leaf ? " leaf" : ""))
     .transition().duration(duration)
-    .attr("transform", d => `translate(${xPosition(d)},${d.x})`);
+    .attr("transform", d => `translate(${xPosition(d)},${yPosition(d)})`);
   merged.select("text")
     .attr("x", d => d.children ? -12 : 12)
     .attr("text-anchor", d => d.children ? "end" : "start");
@@ -348,24 +361,11 @@ document.getElementById("collapse").onclick = () => {
   renderTree(true);
 };
 
-const gradesToggle = document.getElementById("grades-toggle");
-const gradePanel = document.getElementById("grade-panel");
-gradesToggle.onclick = () => {
-  gradesVisible = !gradesVisible;
-  gradesToggle.classList.toggle("active", gradesVisible);
-  gradesToggle.setAttribute("aria-pressed", String(gradesVisible));
-  gradePanel.classList.toggle("visible", gradesVisible);
+const gradesSelect = document.getElementById("grades-select");
+gradesSelect.onchange = () => {
+  activeGrade = gradesSelect.value;
   renderGrades();
 };
-gradePanel.querySelectorAll("button[data-grade]").forEach(button => {
-  button.onclick = () => {
-    activeGrade = button.dataset.grade;
-    gradePanel.querySelectorAll("button[data-grade]").forEach(item => {
-      item.classList.toggle("active", item === button);
-    });
-    renderGrades();
-  };
-});
 
 window.addEventListener("resize", () => {
   svg.attr("width", window.innerWidth).attr("height", window.innerHeight);

@@ -986,7 +986,7 @@ const data = [
                                                             "group": "Dinosaur · Theropod",
                                                             "desc": "Large Jurassic predatory theropod.",
                                                             "leaf": true,
-                                                            "x": 0
+                                                            "x": 150
                                                           },
                                                           {
                                                             "name": "Coelurosauria",
@@ -1000,7 +1000,7 @@ const data = [
                                                                 "group": "Dinosaur · Theropod",
                                                                 "desc": "Famous Cretaceous tyrannosaur.",
                                                                 "leaf": true,
-                                                                "x": 0
+                                                                "x": 66
                                                               },
                                                               {
                                                                 "name": "Paraves",
@@ -1014,7 +1014,7 @@ const data = [
                                                                     "group": "Dinosaur · Theropod",
                                                                     "desc": "Feathered dromaeosaurid theropod.",
                                                                     "leaf": true,
-                                                                    "x": 0
+                                                                    "x": 75
                                                                   },
                                                                   {
                                                                     "name": "Aves",
@@ -1342,7 +1342,7 @@ const data = [
                                                             "group": "Dinosaur · Sauropod",
                                                             "desc": "Large long-necked sauropod.",
                                                             "leaf": true,
-                                                            "x": 0
+                                                            "x": 150
                                                           },
                                                           {
                                                             "name": "Diplodocus",
@@ -1350,7 +1350,7 @@ const data = [
                                                             "group": "Dinosaur · Sauropod",
                                                             "desc": "Long-necked sauropod with a whip-like tail.",
                                                             "leaf": true,
-                                                            "x": 0
+                                                            "x": 150
                                                           }
                                                         ],
                                                         "x": 180
@@ -1376,7 +1376,7 @@ const data = [
                                                             "group": "Dinosaur · Ornithischian",
                                                             "desc": "Plated ornithischian dinosaur.",
                                                             "leaf": true,
-                                                            "x": 0
+                                                            "x": 150
                                                           },
                                                           {
                                                             "name": "Ankylosaurus",
@@ -1384,7 +1384,7 @@ const data = [
                                                             "group": "Dinosaur · Ornithischian",
                                                             "desc": "Armored ornithischian dinosaur.",
                                                             "leaf": true,
-                                                            "x": 0
+                                                            "x": 66
                                                           }
                                                         ],
                                                         "x": 180
@@ -1401,7 +1401,7 @@ const data = [
                                                             "group": "Dinosaur · Ornithischian",
                                                             "desc": "Horned ceratopsian dinosaur.",
                                                             "leaf": true,
-                                                            "x": 0
+                                                            "x": 66
                                                           },
                                                           {
                                                             "name": "Parasaurolophus",
@@ -1409,7 +1409,7 @@ const data = [
                                                             "group": "Dinosaur · Ornithischian",
                                                             "desc": "Crested hadrosaur dinosaur.",
                                                             "leaf": true,
-                                                            "x": 0
+                                                            "x": 75
                                                           }
                                                         ],
                                                         "x": 180
