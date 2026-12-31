@@ -85,7 +85,7 @@ const maxTime = 650;
 const timeWidth = 3000;
 const timeScale = d3.scaleLinear().domain([maxTime, 0]).range([0, timeWidth]);
 const treeLayout = d3.tree().nodeSize([dx, dy]);
-const root = d3.hierarchy({ name: "Animalia", x: maxTime, y: data[0].y, children: data });
+const root = d3.hierarchy({ name: "Animalia", x: maxTime, y: data[0].y, note: 0, children: data });
 treeLayout(root);
 
 const svg = d3.select("body").append("svg")

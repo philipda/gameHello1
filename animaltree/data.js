@@ -1,3 +1,13 @@
+const dataSources = [
+  {
+    "id": 1,
+    "citation": "Jarvis et al. (2014), Science 346(6215):1320–1331",
+    "title": "Whole-genome analyses resolve early branches in the tree of life of modern birds",
+    "doi": "10.1126/science.1253451",
+    "url": "https://doi.org/10.1126/science.1253451"
+  }
+];
+
 const data = [
   {
     "name": "Sponge",
@@ -6,7 +16,8 @@ const data = [
     "desc": "Aquatic filter-feeding animals without true tissues or organs.",
     "leaf": true,
     "x": 0,
-    "y": 0
+    "y": 0,
+    "note": 0
   },
   {
     "name": "Eumetazoa",
@@ -27,7 +38,8 @@ const data = [
             "desc": "Free-swimming cnidarians with stinging cells.",
             "leaf": true,
             "x": 0,
-            "y": 1
+            "y": 1,
+            "note": 0
           },
           {
             "name": "Coral",
@@ -36,11 +48,13 @@ const data = [
             "desc": "Colonial or solitary cnidarians, many of which build reefs.",
             "leaf": true,
             "x": 0,
-            "y": 2
+            "y": 2,
+            "note": 0
           }
         ],
         "x": 550,
-        "y": 1
+        "y": 1,
+        "note": 0
       },
       {
         "name": "Bilateria",
@@ -73,7 +87,8 @@ const data = [
                         "desc": "Eight-legged predatory arthropod.",
                         "leaf": true,
                         "x": 0,
-                        "y": 3
+                        "y": 3,
+                        "note": 0
                       },
                       {
                         "name": "Scorpion",
@@ -82,7 +97,8 @@ const data = [
                         "desc": "Nocturnal arachnid with a venomous tail.",
                         "leaf": true,
                         "x": 0,
-                        "y": 4
+                        "y": 4,
+                        "note": 0
                       },
                       {
                         "name": "Tick",
@@ -91,11 +107,13 @@ const data = [
                         "desc": "Parasitic arachnid that feeds on blood.",
                         "leaf": true,
                         "x": 0,
-                        "y": 5
+                        "y": 5,
+                        "note": 0
                       }
                     ],
                     "x": 450,
-                    "y": 3
+                    "y": 3,
+                    "note": 0
                   },
                   {
                     "name": "Pancrustacea",
@@ -122,7 +140,8 @@ const data = [
                                 "desc": "Plant-eating insect known for jumping.",
                                 "leaf": true,
                                 "x": 0,
-                                "y": 6
+                                "y": 6,
+                                "note": 0
                               },
                               {
                                 "name": "Cricket",
@@ -131,11 +150,13 @@ const data = [
                                 "desc": "Nocturnal insect known for its chirping.",
                                 "leaf": true,
                                 "x": 0,
-                                "y": 7
+                                "y": 7,
+                                "note": 0
                               }
                             ],
                             "x": 250,
-                            "y": 6
+                            "y": 6,
+                            "note": 0
                           },
                           {
                             "name": "Holometabola",
@@ -156,7 +177,8 @@ const data = [
                                     "desc": "Pollinating insect that makes honey.",
                                     "leaf": true,
                                     "x": 0,
-                                    "y": 8
+                                    "y": 8,
+                                    "note": 0
                                   },
                                   {
                                     "name": "Wasp",
@@ -165,7 +187,8 @@ const data = [
                                     "desc": "Slender predatory or parasitic insect.",
                                     "leaf": true,
                                     "x": 0,
-                                    "y": 9
+                                    "y": 9,
+                                    "note": 0
                                   },
                                   {
                                     "name": "Ant",
@@ -174,11 +197,13 @@ const data = [
                                     "desc": "Social insect living in colonies.",
                                     "leaf": true,
                                     "x": 0,
-                                    "y": 10
+                                    "y": 10,
+                                    "note": 0
                                   }
                                 ],
                                 "x": 150,
-                                "y": 8
+                                "y": 8,
+                                "note": 0
                               },
                               {
                                 "name": "Beetles",
@@ -193,7 +218,8 @@ const data = [
                                     "desc": "Often dark, fast-running predatory beetle.",
                                     "leaf": true,
                                     "x": 0,
-                                    "y": 11
+                                    "y": 11,
+                                    "note": 0
                                   },
                                   {
                                     "name": "Ladybug",
@@ -202,11 +228,13 @@ const data = [
                                     "desc": "Small, often brightly colored beetle.",
                                     "leaf": true,
                                     "x": 0,
-                                    "y": 12
+                                    "y": 12,
+                                    "note": 0
                                   }
                                 ],
                                 "x": 200,
-                                "y": 11
+                                "y": 11,
+                                "note": 0
                               },
                               {
                                 "name": "Mecopterida",
@@ -227,7 +255,8 @@ const data = [
                                         "desc": "Day-flying insect with colorful wings.",
                                         "leaf": true,
                                         "x": 0,
-                                        "y": 13
+                                        "y": 13,
+                                        "note": 0
                                       },
                                       {
                                         "name": "Moth",
@@ -236,11 +265,13 @@ const data = [
                                         "desc": "Usually night-flying relative of butterflies.",
                                         "leaf": true,
                                         "x": 0,
-                                        "y": 14
+                                        "y": 14,
+                                        "note": 0
                                       }
                                     ],
                                     "x": 150,
-                                    "y": 13
+                                    "y": 13,
+                                    "note": 0
                                   },
                                   {
                                     "name": "Flies",
@@ -255,7 +286,8 @@ const data = [
                                         "desc": "Two-winged insect.",
                                         "leaf": true,
                                         "x": 0,
-                                        "y": 15
+                                        "y": 15,
+                                        "note": 0
                                       },
                                       {
                                         "name": "Mosquito",
@@ -264,23 +296,28 @@ const data = [
                                         "desc": "Blood-feeding insect that transmits diseases.",
                                         "leaf": true,
                                         "x": 0,
-                                        "y": 16
+                                        "y": 16,
+                                        "note": 0
                                       }
                                     ],
                                     "x": 200,
-                                    "y": 15
+                                    "y": 15,
+                                    "note": 0
                                   }
                                 ],
                                 "x": 250,
-                                "y": 13
+                                "y": 13,
+                                "note": 0
                               }
                             ],
                             "x": 300,
-                            "y": 8
+                            "y": 8,
+                            "note": 0
                           }
                         ],
                         "x": 320,
-                        "y": 6
+                        "y": 6,
+                        "note": 0
                       },
                       {
                         "name": "Decapod crustaceans",
@@ -295,7 +332,8 @@ const data = [
                             "desc": "Decapod with a broad carapace and pincers.",
                             "leaf": true,
                             "x": 0,
-                            "y": 17
+                            "y": 17,
+                            "note": 0
                           },
                           {
                             "name": "Lobster",
@@ -304,7 +342,8 @@ const data = [
                             "desc": "Large marine crustacean with claws.",
                             "leaf": true,
                             "x": 0,
-                            "y": 18
+                            "y": 18,
+                            "note": 0
                           },
                           {
                             "name": "Shrimp",
@@ -313,19 +352,23 @@ const data = [
                             "desc": "Small swimming crustacean.",
                             "leaf": true,
                             "x": 0,
-                            "y": 19
+                            "y": 19,
+                            "note": 0
                           }
                         ],
                         "x": 200,
-                        "y": 17
+                        "y": 17,
+                        "note": 0
                       }
                     ],
                     "x": 450,
-                    "y": 6
+                    "y": 6,
+                    "note": 0
                   }
                 ],
                 "x": 520,
-                "y": 3
+                "y": 3,
+                "note": 0
               },
               {
                 "name": "Lophotrochozoa",
@@ -346,7 +389,8 @@ const data = [
                         "desc": "Soft-bodied mollusk with a coiled shell.",
                         "leaf": true,
                         "x": 0,
-                        "y": 20
+                        "y": 20,
+                        "note": 0
                       },
                       {
                         "name": "Clam",
@@ -355,7 +399,8 @@ const data = [
                         "desc": "Filter-feeding mollusk with a hinged shell.",
                         "leaf": true,
                         "x": 0,
-                        "y": 21
+                        "y": 21,
+                        "note": 0
                       },
                       {
                         "name": "Coleoid cephalopods",
@@ -370,7 +415,8 @@ const data = [
                             "desc": "Highly intelligent eight-armed cephalopod.",
                             "leaf": true,
                             "x": 0,
-                            "y": 22
+                            "y": 22,
+                            "note": 0
                           },
                           {
                             "name": "Squid",
@@ -379,15 +425,18 @@ const data = [
                             "desc": "Fast-swimming cephalopod with tentacles.",
                             "leaf": true,
                             "x": 0,
-                            "y": 23
+                            "y": 23,
+                            "note": 0
                           }
                         ],
                         "x": 300,
-                        "y": 22
+                        "y": 22,
+                        "note": 0
                       }
                     ],
                     "x": 500,
-                    "y": 20
+                    "y": 20,
+                    "note": 0
                   },
                   {
                     "name": "Clitellate worms",
@@ -402,7 +451,8 @@ const data = [
                         "desc": "Soil-dwelling segmented worm.",
                         "leaf": true,
                         "x": 0,
-                        "y": 24
+                        "y": 24,
+                        "note": 0
                       },
                       {
                         "name": "Leech",
@@ -411,19 +461,23 @@ const data = [
                         "desc": "Blood-feeding segmented worm.",
                         "leaf": true,
                         "x": 0,
-                        "y": 25
+                        "y": 25,
+                        "note": 0
                       }
                     ],
                     "x": 400,
-                    "y": 24
+                    "y": 24,
+                    "note": 0
                   }
                 ],
                 "x": 530,
-                "y": 20
+                "y": 20,
+                "note": 0
               }
             ],
             "x": 540,
-            "y": 3
+            "y": 3,
+            "note": 0
           },
           {
             "name": "Deuterostomia",
@@ -444,7 +498,8 @@ const data = [
                     "desc": "Marine echinoderms with arms and tube feet.",
                     "leaf": true,
                     "x": 0,
-                    "y": 26
+                    "y": 26,
+                    "note": 0
                   },
                   {
                     "name": "Sea Urchin",
@@ -453,11 +508,13 @@ const data = [
                     "desc": "Spiny, often spherical echinoderms.",
                     "leaf": true,
                     "x": 0,
-                    "y": 27
+                    "y": 27,
+                    "note": 0
                   }
                 ],
                 "x": 500,
-                "y": 26
+                "y": 26,
+                "note": 0
               },
               {
                 "name": "Vertebrata",
@@ -472,7 +529,8 @@ const data = [
                     "desc": "Eel-like jawless vertebrate.",
                     "leaf": true,
                     "x": 0,
-                    "y": 28
+                    "y": 28,
+                    "note": 0
                   },
                   {
                     "name": "Gnathostomata",
@@ -493,7 +551,8 @@ const data = [
                             "desc": "Cartilaginous fish with a streamlined body.",
                             "leaf": true,
                             "x": 0,
-                            "y": 29
+                            "y": 29,
+                            "note": 0
                           },
                           {
                             "name": "Ray",
@@ -502,11 +561,13 @@ const data = [
                             "desc": "Flattened cartilaginous fish.",
                             "leaf": true,
                             "x": 0,
-                            "y": 30
+                            "y": 30,
+                            "note": 0
                           }
                         ],
                         "x": 400,
-                        "y": 29
+                        "y": 29,
+                        "note": 0
                       },
                       {
                         "name": "Osteichthyes",
@@ -527,7 +588,8 @@ const data = [
                                 "desc": "Domesticated freshwater fish.",
                                 "leaf": true,
                                 "x": 0,
-                                "y": 31
+                                "y": 31,
+                                "note": 0
                               },
                               {
                                 "name": "Euteleostei",
@@ -542,7 +604,8 @@ const data = [
                                     "desc": "Anadromous fish that migrates to spawn.",
                                     "leaf": true,
                                     "x": 0,
-                                    "y": 32
+                                    "y": 32,
+                                    "note": 0
                                   },
                                   {
                                     "name": "Neoteleostei",
@@ -557,7 +620,8 @@ const data = [
                                         "desc": "Important commercial food fish.",
                                         "leaf": true,
                                         "x": 0,
-                                        "y": 33
+                                        "y": 33,
+                                        "note": 0
                                       },
                                       {
                                         "name": "Tuna",
@@ -566,19 +630,23 @@ const data = [
                                         "desc": "Fast-swimming open-ocean fish.",
                                         "leaf": true,
                                         "x": 0,
-                                        "y": 34
+                                        "y": 34,
+                                        "note": 0
                                       }
                                     ],
                                     "x": 100,
-                                    "y": 33
+                                    "y": 33,
+                                    "note": 0
                                   }
                                 ],
                                 "x": 150,
-                                "y": 32
+                                "y": 32,
+                                "note": 0
                               }
                             ],
                             "x": 200,
-                            "y": 31
+                            "y": 31,
+                            "note": 0
                           },
                           {
                             "name": "Tetrapoda",
@@ -605,7 +673,8 @@ const data = [
                                         "desc": "Tailless amphibian known for jumping.",
                                         "leaf": true,
                                         "x": 0,
-                                        "y": 35
+                                        "y": 35,
+                                        "note": 0
                                       },
                                       {
                                         "name": "Toad",
@@ -614,11 +683,13 @@ const data = [
                                         "desc": "Dry-skinned amphibian, a type of frog.",
                                         "leaf": true,
                                         "x": 0,
-                                        "y": 36
+                                        "y": 36,
+                                        "note": 0
                                       }
                                     ],
                                     "x": 200,
-                                    "y": 35
+                                    "y": 35,
+                                    "note": 0
                                   },
                                   {
                                     "name": "Salamanders & newts",
@@ -633,7 +704,8 @@ const data = [
                                         "desc": "Lizard-like amphibian with a long tail.",
                                         "leaf": true,
                                         "x": 0,
-                                        "y": 37
+                                        "y": 37,
+                                        "note": 0
                                       },
                                       {
                                         "name": "Newt",
@@ -642,15 +714,18 @@ const data = [
                                         "desc": "Small aquatic or terrestrial salamander.",
                                         "leaf": true,
                                         "x": 0,
-                                        "y": 38
+                                        "y": 38,
+                                        "note": 0
                                       }
                                     ],
                                     "x": 170,
-                                    "y": 37
+                                    "y": 37,
+                                    "note": 0
                                   }
                                 ],
                                 "x": 250,
-                                "y": 35
+                                "y": 35,
+                                "note": 0
                               },
                               {
                                 "name": "Amniota",
@@ -677,7 +752,8 @@ const data = [
                                             "desc": "Egg-laying mammal with a duck-like bill.",
                                             "leaf": true,
                                             "x": 0,
-                                            "y": 39
+                                            "y": 39,
+                                            "note": 0
                                           },
                                           {
                                             "name": "Echidna",
@@ -686,11 +762,13 @@ const data = [
                                             "desc": "Spiny egg-laying mammal.",
                                             "leaf": true,
                                             "x": 0,
-                                            "y": 40
+                                            "y": 40,
+                                            "note": 0
                                           }
                                         ],
                                         "x": 120,
-                                        "y": 39
+                                        "y": 39,
+                                        "note": 0
                                       },
                                       {
                                         "name": "Theria",
@@ -711,7 +789,8 @@ const data = [
                                                 "desc": "The only marsupial found in North America.",
                                                 "leaf": true,
                                                 "x": 0,
-                                                "y": 41
+                                                "y": 41,
+                                                "note": 0
                                               },
                                               {
                                                 "name": "Diprotodontia",
@@ -726,7 +805,8 @@ const data = [
                                                     "desc": "Large hopping marsupial native to Australia.",
                                                     "leaf": true,
                                                     "x": 0,
-                                                    "y": 42
+                                                    "y": 42,
+                                                    "note": 0
                                                   },
                                                   {
                                                     "name": "Koala",
@@ -735,15 +815,18 @@ const data = [
                                                     "desc": "Tree-dwelling marsupial that eats eucalyptus leaves.",
                                                     "leaf": true,
                                                     "x": 0,
-                                                    "y": 43
+                                                    "y": 43,
+                                                    "note": 0
                                                   }
                                                 ],
                                                 "x": 50,
-                                                "y": 42
+                                                "y": 42,
+                                                "note": 0
                                               }
                                             ],
                                             "x": 160,
-                                            "y": 41
+                                            "y": 41,
+                                            "note": 0
                                           },
                                           {
                                             "name": "Placentalia",
@@ -758,7 +841,8 @@ const data = [
                                                 "desc": "The largest land animal, with a trunk and tusks.",
                                                 "leaf": true,
                                                 "x": 0,
-                                                "y": 44
+                                                "y": 44,
+                                                "note": 0
                                               },
                                               {
                                                 "name": "Boreoeutheria",
@@ -797,7 +881,8 @@ const data = [
                                                                     "desc": "Domesticated descendant of the wolf.",
                                                                     "leaf": true,
                                                                     "x": 0,
-                                                                    "y": 45
+                                                                    "y": 45,
+                                                                    "note": 0
                                                                   },
                                                                   {
                                                                     "name": "Wolf",
@@ -806,11 +891,13 @@ const data = [
                                                                     "desc": "Wild canine and ancestor of the domestic dog.",
                                                                     "leaf": true,
                                                                     "x": 0,
-                                                                    "y": 46
+                                                                    "y": 46,
+                                                                    "note": 0
                                                                   }
                                                                 ],
                                                                 "x": 40,
-                                                                "y": 45
+                                                                "y": 45,
+                                                                "note": 0
                                                               },
                                                               {
                                                                 "name": "Bear",
@@ -819,11 +906,13 @@ const data = [
                                                                 "desc": "Large omnivorous mammals including grizzly and polar bears.",
                                                                 "leaf": true,
                                                                 "x": 0,
-                                                                "y": 47
+                                                                "y": 47,
+                                                                "note": 0
                                                               }
                                                             ],
                                                             "x": 50,
-                                                            "y": 45
+                                                            "y": 45,
+                                                            "note": 0
                                                           },
                                                           {
                                                             "name": "Felidae",
@@ -838,7 +927,8 @@ const data = [
                                                                 "desc": "Domesticated small carnivorous mammal.",
                                                                 "leaf": true,
                                                                 "x": 0,
-                                                                "y": 48
+                                                                "y": 48,
+                                                                "note": 0
                                                               },
                                                               {
                                                                 "name": "Panthera",
@@ -853,7 +943,8 @@ const data = [
                                                                     "desc": "The only truly social big cat, living in prides.",
                                                                     "leaf": true,
                                                                     "x": 0,
-                                                                    "y": 49
+                                                                    "y": 49,
+                                                                    "note": 0
                                                                   },
                                                                   {
                                                                     "name": "Tiger",
@@ -862,19 +953,23 @@ const data = [
                                                                     "desc": "The largest big cat, with distinctive striped coats.",
                                                                     "leaf": true,
                                                                     "x": 0,
-                                                                    "y": 50
+                                                                    "y": 50,
+                                                                    "note": 0
                                                                   }
                                                                 ],
                                                                 "x": 5,
-                                                                "y": 49
+                                                                "y": 49,
+                                                                "note": 0
                                                               }
                                                             ],
                                                             "x": 50,
-                                                            "y": 48
+                                                            "y": 48,
+                                                            "note": 0
                                                           }
                                                         ],
                                                         "x": 60,
-                                                        "y": 45
+                                                        "y": 45,
+                                                        "note": 0
                                                       },
                                                       {
                                                         "name": "Euungulata",
@@ -901,7 +996,8 @@ const data = [
                                                                     "desc": "Domesticated odd-toed ungulate.",
                                                                     "leaf": true,
                                                                     "x": 0,
-                                                                    "y": 51
+                                                                    "y": 51,
+                                                                    "note": 0
                                                                   },
                                                                   {
                                                                     "name": "Zebra",
@@ -910,11 +1006,13 @@ const data = [
                                                                     "desc": "African equine with distinctive stripes.",
                                                                     "leaf": true,
                                                                     "x": 0,
-                                                                    "y": 52
+                                                                    "y": 52,
+                                                                    "note": 0
                                                                   }
                                                                 ],
                                                                 "x": 10,
-                                                                "y": 51
+                                                                "y": 51,
+                                                                "note": 0
                                                               },
                                                               {
                                                                 "name": "Rhinoceros",
@@ -923,11 +1021,13 @@ const data = [
                                                                 "desc": "Large gray herbivore with one or two horns.",
                                                                 "leaf": true,
                                                                 "x": 0,
-                                                                "y": 53
+                                                                "y": 53,
+                                                                "note": 0
                                                               }
                                                             ],
                                                             "x": 50,
-                                                            "y": 51
+                                                            "y": 51,
+                                                            "note": 0
                                                           },
                                                           {
                                                             "name": "Artiodactyla",
@@ -942,7 +1042,8 @@ const data = [
                                                                 "desc": "Desert-adapted mammal known for its humps.",
                                                                 "leaf": true,
                                                                 "x": 0,
-                                                                "y": 54
+                                                                "y": 54,
+                                                                "note": 0
                                                               },
                                                               {
                                                                 "name": "Artiofabula",
@@ -957,7 +1058,8 @@ const data = [
                                                                     "desc": "Highly intelligent domesticated omnivore.",
                                                                     "leaf": true,
                                                                     "x": 0,
-                                                                    "y": 55
+                                                                    "y": 55,
+                                                                    "note": 0
                                                                   },
                                                                   {
                                                                     "name": "Cetruminantia",
@@ -978,7 +1080,8 @@ const data = [
                                                                             "desc": "Antlered herbivorous mammals.",
                                                                             "leaf": true,
                                                                             "x": 0,
-                                                                            "y": 56
+                                                                            "y": 56,
+                                                                            "note": 0
                                                                           },
                                                                           {
                                                                             "name": "Giraffe",
@@ -987,7 +1090,8 @@ const data = [
                                                                             "desc": "The tallest land animal with a very long neck.",
                                                                             "leaf": true,
                                                                             "x": 0,
-                                                                            "y": 57
+                                                                            "y": 57,
+                                                                            "note": 0
                                                                           },
                                                                           {
                                                                             "name": "Cow",
@@ -996,11 +1100,13 @@ const data = [
                                                                             "desc": "Domesticated ruminant raised for milk and meat.",
                                                                             "leaf": true,
                                                                             "x": 0,
-                                                                            "y": 58
+                                                                            "y": 58,
+                                                                            "note": 0
                                                                           }
                                                                         ],
                                                                         "x": 30,
-                                                                        "y": 56
+                                                                        "y": 56,
+                                                                        "note": 0
                                                                       },
                                                                       {
                                                                         "name": "Cetancodonta",
@@ -1015,7 +1121,8 @@ const data = [
                                                                             "desc": "Semi-aquatic herbivore native to sub-Saharan Africa.",
                                                                             "leaf": true,
                                                                             "x": 0,
-                                                                            "y": 59
+                                                                            "y": 59,
+                                                                            "note": 0
                                                                           },
                                                                           {
                                                                             "name": "Cetacea",
@@ -1030,7 +1137,8 @@ const data = [
                                                                                 "desc": "Baleen whales include the largest animals on Earth.",
                                                                                 "leaf": true,
                                                                                 "x": 0,
-                                                                                "y": 60
+                                                                                "y": 60,
+                                                                                "note": 0
                                                                               },
                                                                               {
                                                                                 "name": "Dolphin",
@@ -1039,35 +1147,43 @@ const data = [
                                                                                 "desc": "Highly intelligent, playful marine mammals.",
                                                                                 "leaf": true,
                                                                                 "x": 0,
-                                                                                "y": 61
+                                                                                "y": 61,
+                                                                                "note": 0
                                                                               }
                                                                             ],
                                                                             "x": 30,
-                                                                            "y": 60
+                                                                            "y": 60,
+                                                                            "note": 0
                                                                           }
                                                                         ],
                                                                         "x": 40,
-                                                                        "y": 59
+                                                                        "y": 59,
+                                                                        "note": 0
                                                                       }
                                                                     ],
                                                                     "x": 40,
-                                                                    "y": 56
+                                                                    "y": 56,
+                                                                    "note": 0
                                                                   }
                                                                 ],
                                                                 "x": 50,
-                                                                "y": 55
+                                                                "y": 55,
+                                                                "note": 0
                                                               }
                                                             ],
                                                             "x": 60,
-                                                            "y": 54
+                                                            "y": 54,
+                                                            "note": 0
                                                           }
                                                         ],
                                                         "x": 90,
-                                                        "y": 51
+                                                        "y": 51,
+                                                        "note": 0
                                                       }
                                                     ],
                                                     "x": 100,
-                                                    "y": 45
+                                                    "y": 45,
+                                                    "note": 0
                                                   },
                                                   {
                                                     "name": "Euarchontoglires",
@@ -1088,7 +1204,8 @@ const data = [
                                                             "desc": "A diverse group of tailed and tailless primates.",
                                                             "leaf": true,
                                                             "x": 0,
-                                                            "y": 62
+                                                            "y": 62,
+                                                            "note": 0
                                                           },
                                                           {
                                                             "name": "Hominidae",
@@ -1104,7 +1221,8 @@ const data = [
                                                                 "leaf": true,
                                                                 "x": 0,
                                                                 "alignX": 0,
-                                                                "y": 63
+                                                                "y": 63,
+                                                                "note": 0
                                                               },
                                                               {
                                                                 "name": "Hominini",
@@ -1120,7 +1238,8 @@ const data = [
                                                                     "leaf": true,
                                                                     "x": 0,
                                                                     "alignX": 0,
-                                                                    "y": 64
+                                                                    "y": 64,
+                                                                    "note": 0
                                                                   },
                                                                   {
                                                                     "name": "Chimpanzee",
@@ -1130,19 +1249,23 @@ const data = [
                                                                     "leaf": true,
                                                                     "x": 0,
                                                                     "alignX": 0,
-                                                                    "y": 65
+                                                                    "y": 65,
+                                                                    "note": 0
                                                                   }
                                                                 ],
                                                                 "x": 6,
-                                                                "y": 64
+                                                                "y": 64,
+                                                                "note": 0
                                                               }
                                                             ],
                                                             "x": 15,
-                                                            "y": 63
+                                                            "y": 63,
+                                                            "note": 0
                                                           }
                                                         ],
                                                         "x": 40,
-                                                        "y": 62
+                                                        "y": 62,
+                                                        "note": 0
                                                       },
                                                       {
                                                         "name": "Glires",
@@ -1163,7 +1286,8 @@ const data = [
                                                                 "desc": "Tree-dwelling rodent known for bushy tails.",
                                                                 "leaf": true,
                                                                 "x": 0,
-                                                                "y": 66
+                                                                "y": 66,
+                                                                "note": 0
                                                               },
                                                               {
                                                                 "name": "Beaver",
@@ -1172,7 +1296,8 @@ const data = [
                                                                 "desc": "Large semi-aquatic rodent that builds dams.",
                                                                 "leaf": true,
                                                                 "x": 0,
-                                                                "y": 67
+                                                                "y": 67,
+                                                                "note": 0
                                                               },
                                                               {
                                                                 "name": "Mice & rats",
@@ -1187,7 +1312,8 @@ const data = [
                                                                     "desc": "Small rodent widely used in scientific research.",
                                                                     "leaf": true,
                                                                     "x": 0,
-                                                                    "y": 68
+                                                                    "y": 68,
+                                                                    "note": 0
                                                                   },
                                                                   {
                                                                     "name": "Rat",
@@ -1196,15 +1322,18 @@ const data = [
                                                                     "desc": "Medium-sized rodent, highly adaptable.",
                                                                     "leaf": true,
                                                                     "x": 0,
-                                                                    "y": 69
+                                                                    "y": 69,
+                                                                    "note": 0
                                                                   }
                                                                 ],
                                                                 "x": 20,
-                                                                "y": 68
+                                                                "y": 68,
+                                                                "note": 0
                                                               }
                                                             ],
                                                             "x": 60,
-                                                            "y": 66
+                                                            "y": 66,
+                                                            "note": 0
                                                           },
                                                           {
                                                             "name": "Lagomorpha",
@@ -1219,7 +1348,8 @@ const data = [
                                                                 "desc": "Small herbivorous mammal with long ears.",
                                                                 "leaf": true,
                                                                 "x": 0,
-                                                                "y": 70
+                                                                "y": 70,
+                                                                "note": 0
                                                               },
                                                               {
                                                                 "name": "Hare",
@@ -1228,35 +1358,43 @@ const data = [
                                                                 "desc": "Fast-running relative of the rabbit.",
                                                                 "leaf": true,
                                                                 "x": 0,
-                                                                "y": 71
+                                                                "y": 71,
+                                                                "note": 0
                                                               }
                                                             ],
                                                             "x": 40,
-                                                            "y": 70
+                                                            "y": 70,
+                                                            "note": 0
                                                           }
                                                         ],
                                                         "x": 90,
-                                                        "y": 66
+                                                        "y": 66,
+                                                        "note": 0
                                                       }
                                                     ],
                                                     "x": 100,
-                                                    "y": 62
+                                                    "y": 62,
+                                                    "note": 0
                                                   }
                                                 ],
                                                 "x": 140,
-                                                "y": 45
+                                                "y": 45,
+                                                "note": 0
                                               }
                                             ],
                                             "x": 160,
-                                            "y": 44
+                                            "y": 44,
+                                            "note": 0
                                           }
                                         ],
                                         "x": 180,
-                                        "y": 41
+                                        "y": 41,
+                                        "note": 0
                                       }
                                     ],
                                     "x": 220,
-                                    "y": 39
+                                    "y": 39,
+                                    "note": 0
                                   },
                                   {
                                     "name": "Sauropsida",
@@ -1283,7 +1421,8 @@ const data = [
                                                 "desc": "Herbivorous tropical lizard.",
                                                 "leaf": true,
                                                 "x": 0,
-                                                "y": 72
+                                                "y": 72,
+                                                "note": 0
                                               },
                                               {
                                                 "name": "Chameleon",
@@ -1292,11 +1431,13 @@ const data = [
                                                 "desc": "Lizard known for color-changing and gripping tails.",
                                                 "leaf": true,
                                                 "x": 0,
-                                                "y": 73
+                                                "y": 73,
+                                                "note": 0
                                               }
                                             ],
                                             "x": 150,
-                                            "y": 72
+                                            "y": 72,
+                                            "note": 0
                                           },
                                           {
                                             "name": "Scleroglossa",
@@ -1311,7 +1452,8 @@ const data = [
                                                 "desc": "Small lizard often adapted to climbing.",
                                                 "leaf": true,
                                                 "x": 0,
-                                                "y": 74
+                                                "y": 74,
+                                                "note": 0
                                               },
                                               {
                                                 "name": "Komodo Dragon",
@@ -1320,7 +1462,8 @@ const data = [
                                                 "desc": "The largest living lizard species.",
                                                 "leaf": true,
                                                 "x": 0,
-                                                "y": 75
+                                                "y": 75,
+                                                "note": 0
                                               },
                                               {
                                                 "name": "Snakes",
@@ -1335,7 +1478,8 @@ const data = [
                                                     "desc": "Non-venomous constricting snake.",
                                                     "leaf": true,
                                                     "x": 0,
-                                                    "y": 76
+                                                    "y": 76,
+                                                    "note": 0
                                                   },
                                                   {
                                                     "name": "Colubroidea",
@@ -1350,7 +1494,8 @@ const data = [
                                                         "desc": "Venomous snake known for its hood.",
                                                         "leaf": true,
                                                         "x": 0,
-                                                        "y": 77
+                                                        "y": 77,
+                                                        "note": 0
                                                       },
                                                       {
                                                         "name": "Rattlesnake",
@@ -1359,23 +1504,28 @@ const data = [
                                                         "desc": "Venomous pit viper with a rattle.",
                                                         "leaf": true,
                                                         "x": 0,
-                                                        "y": 78
+                                                        "y": 78,
+                                                        "note": 0
                                                       }
                                                     ],
                                                     "x": 100,
-                                                    "y": 77
+                                                    "y": 77,
+                                                    "note": 0
                                                   }
                                                 ],
                                                 "x": 150,
-                                                "y": 76
+                                                "y": 76,
+                                                "note": 0
                                               }
                                             ],
                                             "x": 150,
-                                            "y": 74
+                                            "y": 74,
+                                            "note": 0
                                           }
                                         ],
                                         "x": 200,
-                                        "y": 72
+                                        "y": 72,
+                                        "note": 0
                                       },
                                       {
                                         "name": "Archelosauria",
@@ -1396,7 +1546,8 @@ const data = [
                                                 "desc": "Reptile with a protective bony shell.",
                                                 "leaf": true,
                                                 "x": 0,
-                                                "y": 79
+                                                "y": 79,
+                                                "note": 0
                                               },
                                               {
                                                 "name": "Tortoise",
@@ -1405,11 +1556,13 @@ const data = [
                                                 "desc": "Land-dwelling turtle with dome-shaped shell.",
                                                 "leaf": true,
                                                 "x": 0,
-                                                "y": 80
+                                                "y": 80,
+                                                "note": 0
                                               }
                                             ],
                                             "x": 220,
-                                            "y": 79
+                                            "y": 79,
+                                            "note": 0
                                           },
                                           {
                                             "name": "Archosauromorpha",
@@ -1430,7 +1583,8 @@ const data = [
                                                     "desc": "Large semiaquatic predatory reptile.",
                                                     "leaf": true,
                                                     "x": 0,
-                                                    "y": 81
+                                                    "y": 81,
+                                                    "note": 0
                                                   },
                                                   {
                                                     "name": "Alligator",
@@ -1439,11 +1593,13 @@ const data = [
                                                     "desc": "Broad-snouted semiaquatic reptile.",
                                                     "leaf": true,
                                                     "x": 0,
-                                                    "y": 82
+                                                    "y": 82,
+                                                    "note": 0
                                                   }
                                                 ],
                                                 "x": 200,
-                                                "y": 81
+                                                "y": 81,
+                                                "note": 0
                                               },
                                               {
                                                 "name": "Dinosauria",
@@ -1470,7 +1626,8 @@ const data = [
                                                             "desc": "Plated ornithischian dinosaur.",
                                                             "leaf": true,
                                                             "x": 150,
-                                                            "y": 83
+                                                            "y": 83,
+                                                            "note": 0
                                                           },
                                                           {
                                                             "name": "Ankylosaurus",
@@ -1479,11 +1636,13 @@ const data = [
                                                             "desc": "Armored ornithischian dinosaur.",
                                                             "leaf": true,
                                                             "x": 66,
-                                                            "y": 84
+                                                            "y": 84,
+                                                            "note": 0
                                                           }
                                                         ],
                                                         "x": 180,
-                                                        "y": 83
+                                                        "y": 83,
+                                                        "note": 0
                                                       },
                                                       {
                                                         "name": "Cerapoda",
@@ -1498,7 +1657,8 @@ const data = [
                                                             "desc": "Horned ceratopsian dinosaur.",
                                                             "leaf": true,
                                                             "x": 66,
-                                                            "y": 85
+                                                            "y": 85,
+                                                            "note": 0
                                                           },
                                                           {
                                                             "name": "Parasaurolophus",
@@ -1507,15 +1667,18 @@ const data = [
                                                             "desc": "Crested hadrosaur dinosaur.",
                                                             "leaf": true,
                                                             "x": 75,
-                                                            "y": 86
+                                                            "y": 86,
+                                                            "note": 0
                                                           }
                                                         ],
                                                         "x": 180,
-                                                        "y": 85
+                                                        "y": 85,
+                                                        "note": 0
                                                       }
                                                     ],
                                                     "x": 220,
-                                                    "y": 83
+                                                    "y": 83,
+                                                    "note": 0
                                                   },
                                                   {
                                                     "name": "Saurischia",
@@ -1536,7 +1699,8 @@ const data = [
                                                             "desc": "Large long-necked sauropod.",
                                                             "leaf": true,
                                                             "x": 150,
-                                                            "y": 87
+                                                            "y": 87,
+                                                            "note": 0
                                                           },
                                                           {
                                                             "name": "Diplodocus",
@@ -1545,11 +1709,13 @@ const data = [
                                                             "desc": "Long-necked sauropod with a whip-like tail.",
                                                             "leaf": true,
                                                             "x": 150,
-                                                            "y": 88
+                                                            "y": 88,
+                                                            "note": 0
                                                           }
                                                         ],
                                                         "x": 180,
-                                                        "y": 87
+                                                        "y": 87,
+                                                        "note": 0
                                                       },
                                                       {
                                                         "name": "Tetanurae",
@@ -1564,7 +1730,8 @@ const data = [
                                                             "desc": "Large Jurassic predatory theropod.",
                                                             "leaf": true,
                                                             "x": 150,
-                                                            "y": 89
+                                                            "y": 89,
+                                                            "note": 0
                                                           },
                                                           {
                                                             "name": "Coelurosauria",
@@ -1579,7 +1746,8 @@ const data = [
                                                                 "desc": "Famous Cretaceous tyrannosaur.",
                                                                 "leaf": true,
                                                                 "x": 66,
-                                                                "y": 90
+                                                                "y": 90,
+                                                                "note": 0
                                                               },
                                                               {
                                                                 "name": "Paraves",
@@ -1594,7 +1762,8 @@ const data = [
                                                                     "desc": "Feathered dromaeosaurid theropod.",
                                                                     "leaf": true,
                                                                     "x": 75,
-                                                                    "y": 91
+                                                                    "y": 91,
+                                                                    "note": 0
                                                                   },
                                                                   {
                                                                     "name": "Aves",
@@ -1615,7 +1784,8 @@ const data = [
                                                                             "desc": "The world's largest and fastest bird.",
                                                                             "leaf": true,
                                                                             "x": 0,
-                                                                            "y": 92
+                                                                            "y": 92,
+                                                                            "note": 0
                                                                           },
                                                                           {
                                                                             "name": "Emu",
@@ -1624,7 +1794,8 @@ const data = [
                                                                             "desc": "Large flightless bird native to Australia.",
                                                                             "leaf": true,
                                                                             "x": 0,
-                                                                            "y": 93
+                                                                            "y": 93,
+                                                                            "note": 0
                                                                           },
                                                                           {
                                                                             "name": "Kiwi",
@@ -1633,11 +1804,13 @@ const data = [
                                                                             "desc": "Small flightless bird native to New Zealand.",
                                                                             "leaf": true,
                                                                             "x": 0,
-                                                                            "y": 94
+                                                                            "y": 94,
+                                                                            "note": 0
                                                                           }
                                                                         ],
                                                                         "x": 100,
-                                                                        "y": 92
+                                                                        "y": 92,
+                                                                        "note": 0
                                                                       },
                                                                       {
                                                                         "name": "Neognathae",
@@ -1664,7 +1837,8 @@ const data = [
                                                                                     "desc": "Domesticated fowl raised for eggs and meat.",
                                                                                     "leaf": true,
                                                                                     "x": 0,
-                                                                                    "y": 95
+                                                                                    "y": 95,
+                                                                                    "note": 0
                                                                                   },
                                                                                   {
                                                                                     "name": "Turkey",
@@ -1673,11 +1847,13 @@ const data = [
                                                                                     "desc": "Large domesticated bird native to North America.",
                                                                                     "leaf": true,
                                                                                     "x": 0,
-                                                                                    "y": 96
+                                                                                    "y": 96,
+                                                                                    "note": 0
                                                                                   }
                                                                                 ],
                                                                                 "x": 50,
-                                                                                "y": 95
+                                                                                "y": 95,
+                                                                                "note": 0
                                                                               },
                                                                               {
                                                                                 "name": "Anseriformes",
@@ -1692,7 +1868,8 @@ const data = [
                                                                                     "desc": "Waterfowl with webbed feet.",
                                                                                     "leaf": true,
                                                                                     "x": 0,
-                                                                                    "y": 97
+                                                                                    "y": 97,
+                                                                                    "note": 0
                                                                                   },
                                                                                   {
                                                                                     "name": "Swan",
@@ -1701,15 +1878,18 @@ const data = [
                                                                                     "desc": "Large elegant waterbird.",
                                                                                     "leaf": true,
                                                                                     "x": 0,
-                                                                                    "y": 98
+                                                                                    "y": 98,
+                                                                                    "note": 0
                                                                                   }
                                                                                 ],
                                                                                 "x": 50,
-                                                                                "y": 97
+                                                                                "y": 97,
+                                                                                "note": 0
                                                                               }
                                                                             ],
-                                                                            "x": 90,
-                                                                            "y": 95
+                                                                            "x": 80,
+                                                                            "y": 95,
+                                                                            "note": 0
                                                                           },
                                                                           {
                                                                             "name": "Neoaves",
@@ -1724,7 +1904,8 @@ const data = [
                                                                                 "desc": "Pink wading bird known for its long legs.",
                                                                                 "leaf": true,
                                                                                 "x": 0,
-                                                                                "y": 99
+                                                                                "y": 99,
+                                                                                "note": 0
                                                                               },
                                                                               {
                                                                                 "name": "Passerea",
@@ -1739,7 +1920,8 @@ const data = [
                                                                                     "desc": "Flightless seabird adapted for swimming.",
                                                                                     "leaf": true,
                                                                                     "x": 0,
-                                                                                    "y": 100
+                                                                                    "y": 100,
+                                                                                    "note": 0
                                                                                   },
                                                                                   {
                                                                                     "name": "Australaves",
@@ -1760,7 +1942,8 @@ const data = [
                                                                                             "desc": "Nocturnal bird of prey with forward-facing eyes.",
                                                                                             "leaf": true,
                                                                                             "x": 0,
-                                                                                            "y": 101
+                                                                                            "y": 101,
+                                                                                            "note": 0
                                                                                           },
                                                                                           {
                                                                                             "name": "Accipitridae",
@@ -1775,7 +1958,8 @@ const data = [
                                                                                                 "desc": "Large powerful bird of prey.",
                                                                                                 "leaf": true,
                                                                                                 "x": 0,
-                                                                                                "y": 102
+                                                                                                "y": 102,
+                                                                                                "note": 0
                                                                                               },
                                                                                               {
                                                                                                 "name": "Hawk",
@@ -1784,15 +1968,18 @@ const data = [
                                                                                                 "desc": "Medium-sized bird of prey.",
                                                                                                 "leaf": true,
                                                                                                 "x": 0,
-                                                                                                "y": 103
+                                                                                                "y": 103,
+                                                                                                "note": 0
                                                                                               }
                                                                                             ],
                                                                                             "x": 20,
-                                                                                            "y": 102
+                                                                                            "y": 102,
+                                                                                            "note": 0
                                                                                           }
                                                                                         ],
                                                                                         "x": 50,
-                                                                                        "y": 101
+                                                                                        "y": 101,
+                                                                                        "note": 0
                                                                                       },
                                                                                       {
                                                                                         "name": "Psittacopasserae",
@@ -1813,7 +2000,8 @@ const data = [
                                                                                                 "desc": "Parrot with a movable crest.",
                                                                                                 "leaf": true,
                                                                                                 "x": 0,
-                                                                                                "y": 104
+                                                                                                "y": 104,
+                                                                                                "note": 0
                                                                                               },
                                                                                               {
                                                                                                 "name": "Psittacidae",
@@ -1828,7 +2016,8 @@ const data = [
                                                                                                     "desc": "Colorful bird known for mimicking speech.",
                                                                                                     "leaf": true,
                                                                                                     "x": 0,
-                                                                                                    "y": 105
+                                                                                                    "y": 105,
+                                                                                                    "note": 0
                                                                                                   },
                                                                                                   {
                                                                                                     "name": "Macaw",
@@ -1837,15 +2026,18 @@ const data = [
                                                                                                     "desc": "Large, vividly colored parrot.",
                                                                                                     "leaf": true,
                                                                                                     "x": 0,
-                                                                                                    "y": 106
+                                                                                                    "y": 106,
+                                                                                                    "note": 0
                                                                                                   }
                                                                                                 ],
                                                                                                 "x": 20,
-                                                                                                "y": 105
+                                                                                                "y": 105,
+                                                                                                "note": 0
                                                                                               }
                                                                                             ],
                                                                                             "x": 30,
-                                                                                            "y": 104
+                                                                                            "y": 104,
+                                                                                            "note": 0
                                                                                           },
                                                                                           {
                                                                                             "name": "Passeriformes",
@@ -1866,7 +2058,8 @@ const data = [
                                                                                                     "desc": "Highly intelligent black bird.",
                                                                                                     "leaf": true,
                                                                                                     "x": 0,
-                                                                                                    "y": 107
+                                                                                                    "y": 107,
+                                                                                                    "note": 0
                                                                                                   },
                                                                                                   {
                                                                                                     "name": "Blue Jay",
@@ -1875,11 +2068,13 @@ const data = [
                                                                                                     "desc": "Colorful, noisy North American bird.",
                                                                                                     "leaf": true,
                                                                                                     "x": 0,
-                                                                                                    "y": 108
+                                                                                                    "y": 108,
+                                                                                                    "note": 0
                                                                                                   }
                                                                                                 ],
                                                                                                 "x": 20,
-                                                                                                "y": 107
+                                                                                                "y": 107,
+                                                                                                "note": 0
                                                                                               },
                                                                                               {
                                                                                                 "name": "Passerida",
@@ -1894,7 +2089,8 @@ const data = [
                                                                                                     "desc": "Small, common bird found worldwide.",
                                                                                                     "leaf": true,
                                                                                                     "x": 0,
-                                                                                                    "y": 109
+                                                                                                    "y": 109,
+                                                                                                    "note": 0
                                                                                                   },
                                                                                                   {
                                                                                                     "name": "Robin",
@@ -1903,102 +2099,127 @@ const data = [
                                                                                                     "desc": "Familiar bird with a red breast.",
                                                                                                     "leaf": true,
                                                                                                     "x": 0,
-                                                                                                    "y": 110
+                                                                                                    "y": 110,
+                                                                                                    "note": 0
                                                                                                   }
                                                                                                 ],
                                                                                                 "x": 30,
-                                                                                                "y": 109
+                                                                                                "y": 109,
+                                                                                                "note": 0
                                                                                               }
                                                                                             ],
                                                                                             "x": 40,
-                                                                                            "y": 107
+                                                                                            "y": 107,
+                                                                                            "note": 0
                                                                                           }
                                                                                         ],
                                                                                         "x": 50,
-                                                                                        "y": 104
+                                                                                        "y": 104,
+                                                                                        "note": 0
                                                                                       }
                                                                                     ],
                                                                                     "x": 60,
-                                                                                    "y": 101
+                                                                                    "y": 101,
+                                                                                    "note": 0
                                                                                   }
                                                                                 ],
                                                                                 "x": 70,
-                                                                                "y": 100
+                                                                                "y": 100,
+                                                                                "note": 0
                                                                               }
                                                                             ],
                                                                             "x": 80,
-                                                                            "y": 99
+                                                                            "y": 99,
+                                                                            "note": 0
                                                                           }
                                                                         ],
-                                                                        "x": 100,
-                                                                        "y": 95
+                                                                        "x": 88,
+                                                                        "y": 95,
+                                                                        "note": 1
                                                                       }
                                                                     ],
-                                                                    "x": 120,
-                                                                    "y": 92
+                                                                    "x": 100,
+                                                                    "y": 92,
+                                                                    "note": 1
                                                                   }
                                                                 ],
                                                                 "x": 140,
-                                                                "y": 91
+                                                                "y": 91,
+                                                                "note": 0
                                                               }
                                                             ],
                                                             "x": 160,
-                                                            "y": 90
+                                                            "y": 90,
+                                                            "note": 0
                                                           }
                                                         ],
                                                         "x": 180,
-                                                        "y": 89
+                                                        "y": 89,
+                                                        "note": 0
                                                       }
                                                     ],
                                                     "x": 220,
-                                                    "y": 87
+                                                    "y": 87,
+                                                    "note": 0
                                                   }
                                                 ],
                                                 "x": 230,
-                                                "y": 83
+                                                "y": 83,
+                                                "note": 0
                                               }
                                             ],
                                             "x": 240,
-                                            "y": 81
+                                            "y": 81,
+                                            "note": 0
                                           }
                                         ],
                                         "x": 250,
-                                        "y": 79
+                                        "y": 79,
+                                        "note": 0
                                       }
                                     ],
                                     "x": 300,
-                                    "y": 72
+                                    "y": 72,
+                                    "note": 0
                                   }
                                 ],
                                 "x": 320,
-                                "y": 39
+                                "y": 39,
+                                "note": 0
                               }
                             ],
                             "x": 370,
-                            "y": 35
+                            "y": 35,
+                            "note": 0
                           }
                         ],
                         "x": 420,
-                        "y": 31
+                        "y": 31,
+                        "note": 0
                       }
                     ],
                     "x": 450,
-                    "y": 29
+                    "y": 29,
+                    "note": 0
                   }
                 ],
                 "x": 520,
-                "y": 28
+                "y": 28,
+                "note": 0
               }
             ],
             "x": 540,
-            "y": 26
+            "y": 26,
+            "note": 0
           }
         ],
         "x": 560,
-        "y": 3
+        "y": 3,
+        "note": 0
       }
     ],
     "x": 600,
-    "y": 1
+    "y": 1,
+    "note": 0
   }
 ];
