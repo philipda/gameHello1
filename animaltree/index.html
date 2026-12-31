@@ -85,7 +85,7 @@ const maxTime = 650;
 const timeWidth = 3000;
 const timeScale = d3.scaleLinear().domain([maxTime, 0]).range([0, timeWidth]);
 const treeLayout = d3.tree().nodeSize([dx, dy]);
-const root = d3.hierarchy({ name: "Animalia", x: maxTime, children: data });
+const root = d3.hierarchy({ name: "Animalia", x: maxTime, y: data[0].y, children: data });
 treeLayout(root);
 
 const svg = d3.select("body").append("svg")
@@ -219,7 +219,7 @@ function gradeForNode(d) {
   );
 }
 
-function addGradeRegion(points, definition) {
+function addGradeRegion(points, definition, label) {
   const minX = d3.min(points, point => point[0]);
   const maxX = d3.max(points, point => point[0]);
   const minY = d3.min(points, point => point[1]);
@@ -264,7 +264,23 @@ function addGradeRegion(points, definition) {
     .attr("x", minX + 8)
     .attr("y", Math.max(16, minY - 10))
     .attr("fill", definition.color)
-    .text(`${definition.label} (grade)`);
+    .text(`${label || definition.label} (grade)`);
+}
+
+function gradeGroups(grade) {
+  const groups = new Map();
+  root.descendants().forEach(d => {
+    if (gradeForNode(d) !== grade) return;
+    let groupNode = d;
+    while (groupNode.parent && gradeForNode(groupNode.parent) === grade) {
+      groupNode = groupNode.parent;
+    }
+    if (!groups.has(groupNode.data.name)) {
+      groups.set(groupNode.data.name, { name: groupNode.data.name, nodes: [] });
+    }
+    groups.get(groupNode.data.name).nodes.push(d);
+  });
+  return [...groups.values()];
 }
 
 function renderGrades() {
@@ -282,10 +298,16 @@ function renderGrades() {
       .attr("fill", color);
   });
   if (!selectedGrade) return;
-  const points = root.descendants()
-    .filter(d => gradeForNode(d) === selectedGrade)
-    .map(d => [xPosition(d), yPosition(d)]);
-  if (points.length) addGradeRegion(points, gradeDefinitions[selectedGrade]);
+  gradeGroups(selectedGrade).forEach(group => {
+    const points = group.nodes.map(d => [xPosition(d), yPosition(d)]);
+    if (points.length) {
+      addGradeRegion(
+        points,
+        gradeDefinitions[selectedGrade],
+        `${gradeDefinitions[selectedGrade].label}: ${group.name}`
+      );
+    }
+  });
 }
 
 function renderTree(animate = false) {
